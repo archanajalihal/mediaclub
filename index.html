@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaClub | College Event Photo Management</title>
+    <meta name="description" content="A professional photo management system for college media club members to curate and manage event photographs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="glass-nav">
+        <div class="container container-flex">
+            <h1 class="logo">Media<span>Club</span></h1>
+            <nav>
+                <button id="uploadBtn" class="btn btn-primary">Upload Photo</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls glass-card">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by event name...">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter" class="form-select">
+                    <option value="all">All Categories</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="dateFilter" class="form-input">
+            </div>
+        </section>
+
+        <section id="photoGallery" class="photo-grid">
+            <!-- Photos will be injected here -->
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content glass-card animate-zoom">
+            <div class="modal-header">
+                <h2>Upload New Photo</h2>
+                <span class="close-modal" id="closeUpload">&times;</span>
+            </div>
+            <form id="uploadForm" class="modal-body">
+                <div class="form-group">
+                    <label for="photoFile">Choose Image</label>
+                    <input type="file" id="photoFile" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" placeholder="e.g. Tech Fest 2024" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Technical">Technical</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="photographer">Photographer Name</label>
+                    <input type="text" id="photographer" placeholder="Your name" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add to Gallery</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content preview-content animate-fade">
+            <span class="close-modal" id="closePreview">&times;</span>
+            <div class="preview-container">
+                <img id="previewImg" src="" alt="Preview">
+                <div class="preview-info">
+                    <h3 id="previewEvent"></h3>
+                    <p id="previewMeta"></p>
+                    <div class="preview-actions">
+                        <a id="downloadBtn" href="#" download class="btn btn-secondary">Download</a>
+                        <button id="deleteBtn" class="btn btn-danger">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Media Club | College Events Archive</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
